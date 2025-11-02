@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">Upload Cholera Data CSV</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload') }}">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select CSV File</label>
+                        <input class="form-control" type="file" id="file" name="file" accept=".csv" required>
+                        <div class="form-text">
+                            File must be a CSV with columns: Location, Population_Density, Rainfall_Level, Water_Source, Sanitation_Level, Past_Cases, and Risk_Level.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom">Upload and Load Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if data_loaded %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">Uploaded Dataset Summary</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Shape:</strong> {{ data_summary.shape[0] }} rows, {{ data_summary.shape[1] }} columns</p>
+                <p><strong>Columns:</strong> <code>{{ data_summary.columns | join(', ') }}</code></p>
+                <h5>First 5 Rows:</h5>
+                <div class="table-responsive">
+                    {{ data_summary.head | safe }}
+                </div>
+                <a href="{{ url_for('train') }}" class="btn btn-success mt-3">Proceed to Model Training</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

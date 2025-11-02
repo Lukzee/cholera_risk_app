@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">Enter Parameters for Prediction (Using {{ model_name }})</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('predict') }}">
+                    {% for feature in features %}
+                        <div class="mb-3">
+                            <label for="{{ feature }}" class="form-label">{{ feature.replace('_', ' ') | title }}</label>
+                            {% if feature == 'Water_Source' %}
+                                <select class="form-select" id="{{ feature }}" name="{{ feature }}" required>
+                                    {% for option in water_source_options %}
+                                        <option value="{{ option }}">{{ option }}</option>
+                                    {% endfor %}
+                                </select>
+                            {% else %}
+                                <input type="number" class="form-control" id="{{ feature }}" name="{{ feature }}" required step="any">
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary-custom">Predict Risk Level</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        {% if prediction_result %}
+        <div class="card shadow-lg mb-4">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">Prediction Result</h4>
+            </div>
+            <div class="card-body text-center">
+                <h5 class="card-title">Predicted Cholera Risk Level:</h5>
+                {% set risk_class = prediction_result.predicted_risk %}
+                {% if risk_class == 'High' %}
+                    {% set badge_class = 'danger' %}
+                {% elif risk_class == 'Medium' %}
+                    {% set badge_class = 'warning' %}
+                {% else %}
+                    {% set badge_class = 'success' %}
+                {% endif %}
+                <span class="display-4 badge bg-{{ badge_class }}">{{ risk_class }}</span>
+                
+                <hr>
+                
+                <h6>Prediction Distribution (Pie Chart)</h6>
+                <img src="{{ prediction_plot }}" class="img-fluid" alt="Prediction Pie Chart">
+                
+                <h6 class="mt-4">Input Parameters:</h6>
+                <ul class="list-group list-group-flush text-start">
+                    {% for key, value in prediction_result.input.items() %}
+                        <li class="list-group-item"><strong>{{ key.replace('_', ' ') | title }}:</strong> {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info shadow-lg" role="alert">
+            Enter the parameters and click "Predict Risk Level" to see the result.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

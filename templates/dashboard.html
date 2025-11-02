@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Model Performance and Data Analytics</h2>
+    </div>
+    
+    <!-- Model Accuracy Comparison -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h5 class="mb-0">Model Accuracy Comparison</h5>
+            </div>
+            <div class="card-body text-center">
+                {% if comparison_plot %}
+                    <img src="{{ comparison_plot }}" class="img-fluid" alt="Model Accuracy Comparison Chart">
+                {% else %}
+                    <p class="text-muted">No comparison data available. Please train models first.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confusion Matrix Heatmap -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h5 class="mb-0">Confusion Matrix (Best Model: {{ best_model_name }})</h5>
+            </div>
+            <div class="card-body text-center">
+                {% if cm_plot %}
+                    <img src="{{ cm_plot }}" class="img-fluid" alt="Confusion Matrix Heatmap">
+                {% else %}
+                    <p class="text-muted">No confusion matrix data available. Please train models first.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Risk Distribution by Area -->
+    <div class="col-12 mb-4">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h5 class="mb-0">Risk Distribution by Location</h5>
+            </div>
+            <div class="card-body text-center">
+                {% if risk_distribution_plot %}
+                    <img src="{{ risk_distribution_plot }}" class="img-fluid" alt="Risk Distribution by Location Chart">
+                {% else %}
+                    <p class="text-muted">No risk distribution data available. Please upload a dataset.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

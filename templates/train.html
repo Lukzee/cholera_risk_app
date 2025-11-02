@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card shadow-lg mb-4">
+            <div class="card-header card-header-custom">
+                <h4 class="mb-0">Train Machine Learning Models</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('train') }}" class="row g-3 align-items-center">
+                    <div class="col-auto">
+                        <label for="model_name" class="col-form-label">Select Model to Train:</label>
+                    </div>
+                    <div class="col-auto">
+                        <select class="form-select" id="model_name" name="model_name" required>
+                            {% for model in model_names %}
+                                <option value="{{ model }}">{{ model }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary-custom">Train Model</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if results %}
+<div class="row mt-4">
+    <div class="col-12">
+        <h2 class="mb-3">Model Training Results</h2>
+    </div>
+    
+    {% if comparison_plot %}
+    <div class="col-12 mb-4">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h5 class="mb-0">Model Accuracy Comparison</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ comparison_plot }}" class="img-fluid" alt="Model Accuracy Comparison Chart">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% for name, result in results.items() %}
+    <div class="col-lg-12 mb-4">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h5 class="mb-0">{{ name }} - Accuracy: <span class="badge bg-success">{{ "%.4f" | format(result.accuracy) }}</span></h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Confusion Matrix</h6>
+                        <img src="{{ result.cm_plot }}" class="img-fluid" alt="{{ name }} Confusion Matrix">
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Classification Report</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Class</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>Support</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in result.report_data %}
+                                    <tr>
+                                        <td>{{ row[0] }}</td>
+                                        <td>{{ "%.4f" | format(row[1]) }}</td>
+                                        <td>{{ "%.4f" | format(row[2]) }}</td>
+                                        <td>{{ "%.4f" | format(row[3]) }}</td>
+                                        <td>{{ row[4] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td><strong>Accuracy</strong></td>
+                                        <td colspan="4"><strong>{{ "%.4f" | format(result.accuracy) }}</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Macro Avg</strong></td>
+                                        <td>{{ "%.4f" | format(result.report_summary['macro avg']['precision']) }}</td>
+                                        <td>{{ "%.4f" | format(result.report_summary['macro avg']['recall']) }}</td>
+                                        <td>{{ "%.4f" | format(result.report_summary['macro avg']['f1-score']) }}</td>
+                                        <td>{{ result.report_summary['macro avg']['support'] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Weighted Avg</strong></td>
+                                        <td>{{ "%.4f" | format(result.report_summary['weighted avg']['precision']) }}</td>
+                                        <td>{{ "%.4f" | format(result.report_summary['weighted avg']['recall']) }}</td>
+                                        <td>{{ "%.4f" | format(result.report_summary['weighted avg']['f1-score']) }}</td>
+                                        <td>{{ result.report_summary['weighted avg']['support'] }}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header card-header-custom">
+                <h3 class="mb-0">A Machine Learning–Based Cholera Risk Prediction System</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    Welcome to the Cholera Risk Prediction System. This application leverages machine learning models to assess the risk level of a cholera outbreak (Low, Medium, or High) based on various environmental and historical factors.
+                </p>
+                
+                <h4 class="mt-4">System Workflow</h4>
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item">
+                        <strong><a href="{{ url_for('upload') }}">Upload Data</a>:</strong> Start by uploading a CSV file containing cholera-related data for training.
+                    </li>
+                    <li class="list-group-item">
+                        <strong><a href="{{ url_for('train') }}">Train Model</a>:</strong> Select and train one or more machine learning models (Decision Tree, Random Forest, SVM) and view their performance metrics.
+                    </li>
+                    <li class="list-group-item">
+                        <strong><a href="{{ url_for('predict') }}">Predict Risk</a>:</strong> Use the best-performing model to predict the cholera risk level for new, user-defined input parameters.
+                    </li>
+                    <li class="list-group-item">
+                        <strong><a href="{{ url_for('dashboard') }}">View Dashboard</a>:</strong> Analyze model performance comparisons, risk distribution, and confusion matrices in a comprehensive dashboard.
+                    </li>
+                </ol>
+
+                <h4 class="mt-4">Key Features</h4>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-cloud-upload-fill me-2"></i> Dataset Upload and Summary</li>
+                    <li><i class="bi bi-cpu-fill me-2"></i> Multi-Model Training (DT, RF, SVM)</li>
+                    <li><i class="bi bi-graph-up-arrow me-2"></i> Model Evaluation (Accuracy, CM, Report)</li>
+                    <li><i class="bi bi-search me-2"></i> Real-time Cholera Risk Prediction</li>
+                    <li><i class="bi bi-bar-chart-fill me-2"></i> Interactive Analytics Dashboard</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
